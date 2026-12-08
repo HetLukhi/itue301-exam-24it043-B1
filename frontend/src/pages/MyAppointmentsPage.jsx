@@ -114,13 +114,17 @@ function MyAppointmentsPage() {
   );
 
   return (
-    <div style={{ maxWidth: '640px', margin: '30px auto', padding: '20px' }}>
+    <div className="page-container">
       <h2>My Appointments</h2>
 
-      <div style={{ display: 'flex', gap: '12px', marginBottom: '16px' }}>
-        <label>
-          Status:{' '}
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+      <div className="filters-bar">
+        <label className="filter-group">
+          Status
+          <select
+            className="form-input"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+          >
             <option value="All">All</option>
             <option value="booked">booked</option>
             <option value="checked-in">checked-in</option>
@@ -130,9 +134,13 @@ function MyAppointmentsPage() {
           </select>
         </label>
 
-        <label>
-          Visit Type:{' '}
-          <select value={visitTypeFilter} onChange={(e) => setVisitTypeFilter(e.target.value)}>
+        <label className="filter-group">
+          Visit Type
+          <select
+            className="form-input"
+            value={visitTypeFilter}
+            onChange={(e) => setVisitTypeFilter(e.target.value)}
+          >
             <option value="All">All</option>
             <option value="in-person">in-person</option>
             <option value="video">video</option>
@@ -140,15 +148,17 @@ function MyAppointmentsPage() {
         </label>
       </div>
 
-      {cancellingNo && <p>Cancelling appointment {cancellingNo}...</p>}
-      {actionMessage && <p>{actionMessage}</p>}
+      {cancellingNo && <p className="info-text">Cancelling appointment {cancellingNo}...</p>}
+      {actionMessage && <p className="alert-success">{actionMessage}</p>}
 
       {loading ? (
-        <p>Loading appointments...</p>
+        <p className="info-text">Loading appointments...</p>
       ) : error ? (
-        <p style={{ color: 'crimson' }}>{error}</p>
+        <p className="alert-error">{error}</p>
       ) : filteredAppointments.length === 0 ? (
-        <p>No appointments found.</p>
+        <div className="card">
+          <p className="info-text">No appointments found.</p>
+        </div>
       ) : (
         filteredAppointments.map((appt) => (
           <AppointmentCard

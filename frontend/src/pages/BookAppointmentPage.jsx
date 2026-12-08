@@ -106,83 +106,87 @@ function BookAppointmentPage() {
   };
 
   return (
-    <div style={{ maxWidth: '480px', margin: '30px auto', padding: '20px' }}>
-      <h2>Book Appointment</h2>
+    <div className="page-container page-container--narrow">
+      <div className="card">
+        <h2>Book Appointment</h2>
 
-      {loadingDoctors && <p>Loading doctors...</p>}
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
-      {bookedNo && (
-        <p style={{ color: 'green' }}>
-          Appointment booked successfully! Appointment No: <strong>{bookedNo}</strong>
-        </p>
-      )}
+        {loadingDoctors && <p className="info-text">Loading doctors...</p>}
+        {error && <p className="alert-error">{error}</p>}
+        {bookedNo && (
+          <p className="alert-success">
+            Appointment booked successfully! Appointment No: <strong>{bookedNo}</strong>
+          </p>
+        )}
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <label>
-          Doctor
-          <select
-            value={doctorId}
-            onChange={(e) => setDoctorId(e.target.value)}
-            required
-            disabled={loadingDoctors || submitting}
-            style={{ width: '100%', padding: '8px', marginTop: '4px' }}
-          >
-            <option value="">Select a doctor</option>
-            {doctors.map((doc) => (
-              <option key={doc._id} value={doc._id}>
-                {doc.name} ({doc.specialization}) - ₹{doc.consultationFee}
-              </option>
-            ))}
-          </select>
-        </label>
+        <form onSubmit={handleSubmit} className="form-stack">
+          <label className="form-group">
+            Doctor
+            <select
+              className="form-input"
+              value={doctorId}
+              onChange={(e) => setDoctorId(e.target.value)}
+              required
+              disabled={loadingDoctors || submitting}
+            >
+              <option value="">Select a doctor</option>
+              {doctors.map((doc) => (
+                <option key={doc._id} value={doc._id}>
+                  {doc.name} ({doc.specialization}) - ₹{doc.consultationFee}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label>
-          Date
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            required
-            disabled={submitting}
-            style={{ width: '100%', padding: '8px', marginTop: '4px' }}
-          />
-        </label>
+          <label className="form-group">
+            Date
+            <input
+              type="date"
+              className="form-input"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              required
+              disabled={submitting}
+            />
+          </label>
 
-        <label>
-          Time Slot
-          <select
-            value={timeSlot}
-            onChange={(e) => setTimeSlot(e.target.value)}
-            disabled={submitting}
-            style={{ width: '100%', padding: '8px', marginTop: '4px' }}
-          >
-            {TIME_SLOTS.map((slot) => (
-              <option key={slot} value={slot}>
-                {slot}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label className="form-group">
+            Time Slot
+            <select
+              className="form-input"
+              value={timeSlot}
+              onChange={(e) => setTimeSlot(e.target.value)}
+              disabled={submitting}
+            >
+              {TIME_SLOTS.map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label>
-          Visit Type
-          <select
-            value={visitType}
-            onChange={(e) => setVisitType(e.target.value)}
-            disabled={submitting}
-            style={{ width: '100%', padding: '8px', marginTop: '4px' }}
-          >
-            <option value="in-person">In-Person</option>
-            <option value="video">Video</option>
-          </select>
-        </label>
+          <label className="form-group">
+            Visit Type
+            <select
+              className="form-input"
+              value={visitType}
+              onChange={(e) => setVisitType(e.target.value)}
+              disabled={submitting}
+            >
+              <option value="in-person">In-Person</option>
+              <option value="video">Video</option>
+            </select>
+          </label>
 
-        <p><strong>Payable fee: ₹{payableFee}</strong></p>
+          <p className="fee-summary">
+            <strong>Payable fee: ₹{payableFee}</strong>
+          </p>
 
-        <button type="submit" disabled={submitting || loadingDoctors}>
-          {submitting ? 'Booking...' : 'Confirm Booking'}
-        </button>
-      </form>
+          <button type="submit" className="btn-primary" disabled={submitting || loadingDoctors}>
+            {submitting ? 'Booking...' : 'Confirm Booking'}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

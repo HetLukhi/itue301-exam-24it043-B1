@@ -11,19 +11,33 @@ function NavBar() {
   };
 
   return (
-    <nav style={{ display: 'flex', gap: '16px', padding: '12px 20px', borderBottom: '1px solid #ddd', alignItems: 'center' }}>
-      <strong>MediSlot</strong>
-      {!token && <Link to="/">Login</Link>}
-      {token && (
-        <>
-          <Link to="/book">Book Appointment</Link>
-          <Link to="/my-appointments">My Appointments</Link>
-          {role === 'doctor' && <Link to="/doctor">Doctor Panel</Link>}
-          <button type="button" onClick={handleLogout} style={{ marginLeft: 'auto' }}>
-            Logout
-          </button>
-        </>
-      )}
+    <nav className="navbar">
+      <span className="navbar-brand">MediSlot</span>
+      <div className="navbar-links">
+        {!token && (
+          <Link to="/" className="navbar-link">
+            Login
+          </Link>
+        )}
+        {token && (
+          <>
+            <Link to="/book" className="navbar-link">
+              Book Appointment
+            </Link>
+            <Link to="/my-appointments" className="navbar-link">
+              My Appointments
+            </Link>
+            {role === 'doctor' && (
+              <Link to="/doctor" className="navbar-link">
+                Doctor Panel
+              </Link>
+            )}
+            <button type="button" onClick={handleLogout} className="btn-logout">
+              Logout
+            </button>
+          </>
+        )}
+      </div>
     </nav>
   );
 }

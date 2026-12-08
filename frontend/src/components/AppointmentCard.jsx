@@ -28,46 +28,31 @@ function AppointmentCard({
   const badgeColor = STATUS_COLORS[status] || 'grey';
 
   return (
-    <div style={{ border: '1px solid #ccc', borderRadius: '8px', padding: '14px', marginBottom: '12px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-        <strong>#{appointmentNo}</strong>
-        <span
-          style={{
-            backgroundColor: badgeColor,
-            color: '#fff',
-            padding: '4px 10px',
-            borderRadius: '999px',
-            fontSize: '12px',
-          }}
-        >
+    <div className="appointment-card">
+      <div className="appointment-header">
+        <span className="appointment-no">#{appointmentNo}</span>
+        <span className="status-badge" style={{ backgroundColor: badgeColor }}>
           {status}
         </span>
       </div>
 
-      <p><strong>Doctor:</strong> {doctorName}</p>
-      <p><strong>Date:</strong> {formatDate(date)}</p>
-      <p><strong>Time Slot:</strong> {timeSlot}</p>
-      <p>
-        <strong>Visit Type:</strong> {visitType}{' '}
-        {visitType === 'video' && (
-          <span
-            style={{
-              backgroundColor: '#222',
-              color: '#fff',
-              padding: '2px 6px',
-              borderRadius: '4px',
-              fontSize: '11px',
-              marginLeft: '6px',
-            }}
-          >
-            VIDEO
-          </span>
-        )}
-      </p>
-      <p><strong>Fee:</strong> ₹{fee}</p>
+      <div className="appointment-details">
+        <p><strong>Doctor:</strong> {doctorName}</p>
+        <p><strong>Date:</strong> {formatDate(date)}</p>
+        <p><strong>Time Slot:</strong> {timeSlot}</p>
+        <p>
+          <strong>Visit Type:</strong> {visitType}
+          {visitType === 'video' && <span className="video-tag">VIDEO</span>}
+        </p>
+        <p><strong>Fee:</strong> ₹{fee}</p>
+      </div>
 
       {status === 'booked' && (
-        <button type="button" onClick={() => onCancel(appointmentNo)}>
+        <button
+          type="button"
+          className="btn-cancel"
+          onClick={() => onCancel(appointmentNo)}
+        >
           Cancel
         </button>
       )}
